@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>黑狗动起来</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2c3e50, #4a5568);
+    font-family: -apple-system, "Microsoft YaHei", sans-serif;
+  }
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 48px 36px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  h1 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin: 0 0 8px;
+  }
+  .sub {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 32px;
+  }
+  .action {
+    font-size: 26px;
+    line-height: 1.5;
+    color: #2c3e50;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+  .effort {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 28px;
+  }
+  button {
+    background: #4a5568;
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: #2c3e50; }
+  button:active { transform: scale(0.97); }
+  .hint {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #bbb;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+  .ghost {
+    background: transparent;
+    color: #4a5568;
+    border: 1px solid #ddd;
+  }
+  .ghost:hover { background: #f5f5f5; }
+  .done-text {
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .done-sub {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 28px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">黑狗来了，没关系</h1>
+    <div class="sub" id="subtitle">不用做对，只用做一件最小的事</div>
+
+    <div id="stage-action">
+      <div class="action" id="action">点击下面的按钮</div>
+      <div class="effort" id="effort"></div>
+      <button onclick="next()">给我一个动作</button>
+      <div class="hint">做不到也没关系，再点一次换一个更小的</div>
+    </div>
+
+    <div id="stage-doing" class="hidden">
+      <div class="action" id="actionDoing"></div>
+      <div class="effort" id="effortDoing"></div>
+      <button onclick="finish()">我做完了</button>
+      <div class="hint">做完一点点，就是赢了</div>
+    </div>
+
+    <div id="stage-done" class="hidden">
+      <div class="done-text" id="praise"></div>
+      <div class="done-sub">这一刻，已经够了</div>
+      <div class="row">
+        <button onclick="reset()">今天先到这里</button>
+        <button class="ghost" onclick="next()">再来一个</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const actions = [
+  { text: "喝一口水", effort: "5秒" },
+  { text: "深呼吸 3 次", effort: "15秒" },
+  { text: "站起来，伸展一下手臂", effort: "10秒" },
+  { text: "把脚放到地上，感受一下地面", effort: "5秒" },
+  { text: "睁开眼睛，看看窗外", effort: "10秒" },
+  { text: "动一动脖子，左右转两下", effort: "10秒" },
+  { text: "拉开窗帘，让光进来", effort: "10秒" },
+  { text: "刷一下牙", effort: "1分钟" },
+  { text: "把枕头拍松一下", effort: "10秒" },
+  { text: "走到门口，再走回来", effort: "30秒" },
+  { text: "给自己倒一杯水", effort: "20秒" },
+  { text: "换一件干净的上衣", effort: "1分钟" },
+  { text: "把手机放远一点，离开床 1 米", effort: "10秒" },
+  { text: "摸摸自己的手，感受一下温度", effort: "5秒" },
+  { text: "对自己说一句：我还在这里", effort: "3秒" }
+];
+
+const praises = [
+  "你刚刚动了，这就够了。",
+  "黑狗还在，但你没有完全停下。",
+  "很小的一步，也是一步。",
+  "今天的你，已经做到了。",
+  "不需要更多，这一下就算数。"
+];
+
+function show(id) {
+  ["stage-action", "stage-doing", "stage-done"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+}
+
+function next() {
+  const pick = actions[Math.floor(Math.random() * actions.length)];
+  document.getElementById("actionDoing").textContent = pick.text;
+  document.getElementById("effortDoing").textContent = "大约需要：" + pick.effort;
+  show("stage-doing");
+}
+
+function finish() {
+  const p = praises[Math.floor(Math.random() * praises.length)];
+  document.getElementById("praise").textContent = p;
+  show("stage-done");
+}
+
+function reset() {
+  show("stage-action");
+}
+</script>
+</body>
+</html>
